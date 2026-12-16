@@ -54,4 +54,7 @@ class ApiEndpoints {
   static const String adminPartnerChatThread = '/admin/partnerchats'; // + /:type/:id
   static const String adminTransferCustomerOrder = '/admin/orders'; // + /:id/supplier
   static const String getProducts = '/getproducts';
+
+  // App update prompt (admin panel: Mobile Apps > App Version)
+  static const String appVersion = '/app-version/seller';
 }

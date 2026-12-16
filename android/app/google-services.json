@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "900604999849",
+    "project_id": "pripacklab-ecosystem",
+    "storage_bucket": "pripacklab-ecosystem.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:900604999849:android:fb78e3173cc3247d5811b8",
+        "android_client_info": {
+          "package_name": "com.pripacklab.pripack_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAeKpJMeL6YCDJ6hJwb0vJ-N7hym2IYEPI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:900604999849:android:39e3c063d7892dab5811b8",
+        "android_client_info": {
+          "package_name": "com.pripacklab.pripack_seller"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAeKpJMeL6YCDJ6hJwb0vJ-N7hym2IYEPI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
