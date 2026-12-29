@@ -199,7 +199,7 @@ class SellerDashboardView extends GetView<SellerDashboardController> {
                     child: _buildActionTile(
                       icon: Icons.add_shopping_cart,
                       title: 'Place Order',
-                      subtitle: 'Browse catalog & client order',
+                      subtitle: 'Browse catalog & order',
                       color: AppColors.primary,
                       onTap: () => onNavigateTab?.call(1),
                     ),
@@ -336,7 +336,7 @@ class SellerDashboardView extends GetView<SellerDashboardController> {
             const SizedBox(height: 10),
             Text(title, style: AppTextStyles.h3.copyWith(fontSize: 14)),
             const SizedBox(height: 2),
-            Text(subtitle, style: AppTextStyles.caption, maxLines: 1, overflow: TextOverflow.ellipsis),
+            Text(subtitle, style: AppTextStyles.caption, maxLines: 2, overflow: TextOverflow.ellipsis),
           ],
         ),
       ),

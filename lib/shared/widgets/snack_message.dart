@@ -9,7 +9,7 @@ class SnackMessage {
     Get.snackbar(
       title,
       message,
-      snackPosition: SnackPosition.BOTTOM,
+      snackPosition: SnackPosition.TOP,
       backgroundColor: AppColors.emerald,
       colorText: Colors.white,
       margin: const EdgeInsets.all(16),
@@ -23,7 +23,7 @@ class SnackMessage {
     Get.snackbar(
       title,
       message,
-      snackPosition: SnackPosition.BOTTOM,
+      snackPosition: SnackPosition.TOP,
       backgroundColor: AppColors.error,
       colorText: Colors.white,
       margin: const EdgeInsets.all(16),
@@ -37,7 +37,7 @@ class SnackMessage {
     Get.snackbar(
       title,
       message,
-      snackPosition: SnackPosition.BOTTOM,
+      snackPosition: SnackPosition.TOP,
       backgroundColor: AppColors.textDark,
       colorText: Colors.white,
       margin: const EdgeInsets.all(16),

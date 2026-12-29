@@ -147,7 +147,21 @@ class AdminDashboardView extends GetView<AdminDashboardController> {
                 // Order Status Distribution
                 const Text('Order Pipeline', style: AppTextStyles.h3),
                 const SizedBox(height: 10),
-                Wrap(
+                if (d.orderStatusMap.isEmpty)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: const Text(
+                      'No orders in the pipeline yet.',
+                      style: AppTextStyles.bodyMuted,
+                    ),
+                  )
+                else
+                  Wrap(
                   spacing: 10,
                   runSpacing: 10,
                   children: d.orderStatusMap.entries.map((e) {

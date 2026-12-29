@@ -72,7 +72,7 @@ class SupplierProfileView extends GetView<SupplierProfileController> {
                       const SizedBox(height: 8),
                       _buildInfoRow(Icons.phone_outlined, 'Phone', p.phone),
                       const SizedBox(height: 8),
-                      _buildInfoRow(Icons.location_on_outlined, 'Factory Location', '${p.address}, ${p.district ?? ''}'),
+                      _buildInfoRow(Icons.location_on_outlined, 'Factory Location', _formatAddress(p.address, p.district)),
                     ],
                   ),
                 ),
@@ -166,6 +166,15 @@ class SupplierProfileView extends GetView<SupplierProfileController> {
         );
       }),
     );
+  }
+
+  String _formatAddress(String address, String? district) {
+    final addr = address.trim();
+    final dist = (district ?? '').trim();
+    if (dist.isEmpty) return addr;
+    if (addr.isEmpty) return dist;
+    if (addr.toLowerCase().contains(dist.toLowerCase())) return addr;
+    return '$addr, $dist';
   }
 
   Widget _buildInfoRow(IconData icon, String label, String value) {
