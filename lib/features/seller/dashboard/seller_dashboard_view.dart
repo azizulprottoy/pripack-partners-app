@@ -77,7 +77,22 @@ class SellerDashboardView extends GetView<SellerDashboardController> {
                           ],
                         ),
                       ),
-                      StatusBadge(status: profile.status),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          profile.status.toUpperCase(),
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.4,
+                            color: AppFormatters.getStatusColor(profile.status),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),

@@ -265,7 +265,7 @@ class _CatalogProductCardState extends State<_CatalogProductCard> {
                       '${widget.product.category}${widget.product.subCategory != null ? ' • ${widget.product.subCategory}' : ''}',
                       style: AppTextStyles.caption,
                     ),
-                    if (widget.product.deliveryTime != null) ...[
+                    if (widget.product.deliveryTime != null && widget.product.deliveryTime!.trim().isNotEmpty) ...[
                       const SizedBox(height: 2),
                       Text('Delivery: ${widget.product.deliveryTime}', style: AppTextStyles.caption),
                     ],
