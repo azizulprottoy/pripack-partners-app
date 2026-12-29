@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAeKpJMeL6YCDJ6hJwb0vJ-N7hym2IYEPI',
-    appId: '1:900604999849:android:39e3c063d7892dab5811b8',
+    appId: '1:900604999849:android:1626ca4c17be22145811b8',
     messagingSenderId: '900604999849',
     projectId: 'pripacklab-ecosystem',
     storageBucket: 'pripacklab-ecosystem.firebasestorage.app',

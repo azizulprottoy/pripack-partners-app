@@ -7,6 +7,44 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:900604999849:android:89140e213edbb4835811b8",
+        "android_client_info": {
+          "package_name": "app.pripacklab.com"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAeKpJMeL6YCDJ6hJwb0vJ-N7hym2IYEPI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:900604999849:android:1626ca4c17be22145811b8",
+        "android_client_info": {
+          "package_name": "app.pripacklab.partner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAeKpJMeL6YCDJ6hJwb0vJ-N7hym2IYEPI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:900604999849:android:fb78e3173cc3247d5811b8",
         "android_client_info": {
           "package_name": "com.pripacklab.pripack_app"
