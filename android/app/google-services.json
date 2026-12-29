@@ -12,7 +12,12 @@
           "package_name": "app.pripacklab.com"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "900604999849-jglfdqluf2ggmdp524mct7im4ofd3ghr.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAeKpJMeL6YCDJ6hJwb0vJ-N7hym2IYEPI"
@@ -20,7 +25,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "900604999849-jglfdqluf2ggmdp524mct7im4ofd3ghr.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "900604999849-junhqa13chfl2q33oh0gpo1dtminjuft.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.pripacklab.pripackSeller"
+              }
+            }
+          ]
         }
       }
     },
@@ -31,7 +48,12 @@
           "package_name": "app.pripacklab.partner"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "900604999849-jglfdqluf2ggmdp524mct7im4ofd3ghr.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAeKpJMeL6YCDJ6hJwb0vJ-N7hym2IYEPI"
@@ -39,7 +61,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "900604999849-jglfdqluf2ggmdp524mct7im4ofd3ghr.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "900604999849-junhqa13chfl2q33oh0gpo1dtminjuft.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.pripacklab.pripackSeller"
+              }
+            }
+          ]
         }
       }
     },
@@ -50,7 +84,20 @@
           "package_name": "com.pripacklab.pripack_app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "900604999849-qao655cidilq236q21652rrt5cnl20im.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.pripacklab.pripack_app",
+            "certificate_hash": "5d97883beb820b552fba772e37f419052b3cb4e8"
+          }
+        },
+        {
+          "client_id": "900604999849-jglfdqluf2ggmdp524mct7im4ofd3ghr.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAeKpJMeL6YCDJ6hJwb0vJ-N7hym2IYEPI"
@@ -58,7 +105,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "900604999849-jglfdqluf2ggmdp524mct7im4ofd3ghr.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "900604999849-junhqa13chfl2q33oh0gpo1dtminjuft.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.pripacklab.pripackSeller"
+              }
+            }
+          ]
         }
       }
     },
@@ -69,7 +128,12 @@
           "package_name": "com.pripacklab.pripack_seller"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "900604999849-jglfdqluf2ggmdp524mct7im4ofd3ghr.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAeKpJMeL6YCDJ6hJwb0vJ-N7hym2IYEPI"
@@ -77,7 +141,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "900604999849-jglfdqluf2ggmdp524mct7im4ofd3ghr.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "900604999849-junhqa13chfl2q33oh0gpo1dtminjuft.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.pripacklab.pripackSeller"
+              }
+            }
+          ]
         }
       }
     }
