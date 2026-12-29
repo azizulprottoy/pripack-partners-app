@@ -5,6 +5,7 @@ import '../../../res/theme/app_colors.dart';
 import '../../../res/theme/app_text_styles.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
+import '../forgot_password/forgot_password_sheet.dart';
 import 'login_controller.dart';
 
 class LoginView extends GetView<LoginController> {
@@ -59,7 +60,17 @@ class LoginView extends GetView<LoginController> {
                       onPressed: controller.togglePasswordVisibility,
                     ),
                   )),
-              const SizedBox(height: 28),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () => showPartnerForgotPasswordSheet(context),
+                  child: const Text(
+                    'Forgot password?',
+                    style: TextStyle(color: AppColors.primary, fontSize: 13, fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
 
               // Single Unified Sign In Button
               Obx(() => CustomButton(

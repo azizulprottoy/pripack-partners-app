@@ -22,10 +22,28 @@ class AdminRepository extends GetxService {
     return list.map((e) => PartnerModel.fromJson(e as Map<String, dynamic>)).toList();
   }
 
-  Future<List<PartnerModel>> getSuppliers() async {
-    final res = await _dio.get(ApiEndpoints.adminSuppliers);
-    final list = res.data as List? ?? [];
-    return list.map((e) => PartnerModel.fromJson(e as Map<String, dynamic>)).toList();
+  static const _cacheTtl = Duration(seconds: 2);
+  Future<List<PartnerModel>>? _suppliersInFlight;
+  List<PartnerModel>? _suppliersCache;
+  DateTime? _suppliersCachedAt;
+
+  Future<List<PartnerModel>> getSuppliers({bool force = false}) {
+    if (!force &&
+        _suppliersCache != null &&
+        _suppliersCachedAt != null &&
+        DateTime.now().difference(_suppliersCachedAt!) < _cacheTtl) {
+      return Future.value(_suppliersCache);
+    }
+    if (_suppliersInFlight != null) return _suppliersInFlight!;
+    _suppliersInFlight = () async {
+      final res = await _dio.get(ApiEndpoints.adminSuppliers);
+      final list = res.data as List? ?? [];
+      _suppliersCache = list.map((e) => PartnerModel.fromJson(e as Map<String, dynamic>)).toList();
+      _suppliersCachedAt = DateTime.now();
+      return _suppliersCache!;
+    }()
+        .whenComplete(() => _suppliersInFlight = null);
+    return _suppliersInFlight!;
   }
 
   Future<void> updatePartnerStatus({

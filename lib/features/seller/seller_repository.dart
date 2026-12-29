@@ -20,14 +20,36 @@ class SellerCatalogResult {
 
 class SellerRepository extends GetxService {
   final DioClient _dio = Get.find<DioClient>();
+  static const _cacheTtl = Duration(seconds: 2);
 
-  Future<PartnerModel?> getProfile() async {
-    final res = await _dio.get(ApiEndpoints.sellerMe);
-    final data = res.data as Map<String, dynamic>;
-    if (data['seller'] is Map<String, dynamic>) {
-      return PartnerModel.fromJson(data['seller'] as Map<String, dynamic>);
+  Future<PartnerModel?>? _profileInFlight;
+  PartnerModel? _profileCache;
+  DateTime? _profileCachedAt;
+
+  Future<List<SellerOrderModel>>? _ordersInFlight;
+  List<SellerOrderModel>? _ordersCache;
+  DateTime? _ordersCachedAt;
+
+  Future<PartnerModel?> getProfile({bool force = false}) {
+    if (!force &&
+        _profileCache != null &&
+        _profileCachedAt != null &&
+        DateTime.now().difference(_profileCachedAt!) < _cacheTtl) {
+      return Future.value(_profileCache);
     }
-    return null;
+    if (_profileInFlight != null) return _profileInFlight!;
+    _profileInFlight = () async {
+      final res = await _dio.get(ApiEndpoints.sellerMe);
+      final data = res.data as Map<String, dynamic>;
+      if (data['seller'] is Map<String, dynamic>) {
+        _profileCache = PartnerModel.fromJson(data['seller'] as Map<String, dynamic>);
+        _profileCachedAt = DateTime.now();
+        return _profileCache;
+      }
+      return null;
+    }()
+        .whenComplete(() => _profileInFlight = null);
+    return _profileInFlight!;
   }
 
   Future<List<String>> updateCategories(List<String> categories) async {
@@ -85,11 +107,24 @@ class SellerRepository extends GetxService {
     return SellerOrderModel.fromJson(data['order'] as Map<String, dynamic>);
   }
 
-  Future<List<SellerOrderModel>> getMyOrders() async {
-    final res = await _dio.get(ApiEndpoints.sellerOrders);
-    final data = res.data as Map<String, dynamic>;
-    final list = data['orders'] as List? ?? [];
-    return list.map((e) => SellerOrderModel.fromJson(e as Map<String, dynamic>)).toList();
+  Future<List<SellerOrderModel>> getMyOrders({bool force = false}) {
+    if (!force &&
+        _ordersCache != null &&
+        _ordersCachedAt != null &&
+        DateTime.now().difference(_ordersCachedAt!) < _cacheTtl) {
+      return Future.value(_ordersCache);
+    }
+    if (_ordersInFlight != null) return _ordersInFlight!;
+    _ordersInFlight = () async {
+      final res = await _dio.get(ApiEndpoints.sellerOrders);
+      final data = res.data as Map<String, dynamic>;
+      final list = data['orders'] as List? ?? [];
+      _ordersCache = list.map((e) => SellerOrderModel.fromJson(e as Map<String, dynamic>)).toList();
+      _ordersCachedAt = DateTime.now();
+      return _ordersCache!;
+    }()
+        .whenComplete(() => _ordersInFlight = null);
+    return _ordersInFlight!;
   }
 
   Future<SellerPaymentDue> getPaymentDue() async {

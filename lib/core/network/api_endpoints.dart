@@ -6,6 +6,9 @@ class ApiEndpoints {
   static const String staffLogin = '/login';
   static const String sellerRegister = '/sellerregister';
   static const String supplierRegister = '/supplierregister';
+  static const String forgotPassword = '/forgotpassword';
+  static const String verifyResetCode = '/verifyresetcode';
+  static const String resetPassword = '/resetpassword';
 
   // Geo & Categories
   static const String divisions = '/divisions';
