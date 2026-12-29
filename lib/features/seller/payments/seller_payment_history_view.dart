@@ -19,6 +19,7 @@ class SellerPaymentHistoryView extends StatefulWidget {
 class _SellerPaymentHistoryViewState extends State<SellerPaymentHistoryView> {
   final SellerRepository _sellerRepo = Get.find<SellerRepository>();
   bool isLoading = true;
+  String? errorMessage;
   List<SellerPaymentModel> payments = [];
 
   @override
@@ -28,11 +29,15 @@ class _SellerPaymentHistoryViewState extends State<SellerPaymentHistoryView> {
   }
 
   Future<void> _load() async {
-    setState(() => isLoading = true);
+    setState(() {
+      isLoading = true;
+      errorMessage = null;
+    });
     try {
       payments = await _sellerRepo.getMyPayments();
     } catch (e, st) {
       AppLogger.error('SellerPaymentHistoryView._load failed', e, st);
+      errorMessage = 'Could not load payment history. Please check your connection and try again.';
     }
     if (mounted) setState(() => isLoading = false);
   }
@@ -50,13 +55,21 @@ class _SellerPaymentHistoryViewState extends State<SellerPaymentHistoryView> {
       backgroundColor: AppColors.background,
       body: isLoading
           ? const LoadingIndicator(message: 'Loading payment history...')
-          : payments.isEmpty
-              ? const EmptyState(
-                  icon: Icons.receipt_long_outlined,
-                  title: 'No Payments Yet',
-                  message: 'Payments you submit will show up here.',
+          : errorMessage != null
+              ? EmptyState(
+                  icon: Icons.error_outline_rounded,
+                  title: 'Failed to Load Payments',
+                  message: errorMessage!,
+                  buttonText: 'Retry',
+                  onButtonPressed: _load,
                 )
-              : RefreshIndicator(
+              : payments.isEmpty
+                  ? const EmptyState(
+                      icon: Icons.receipt_long_outlined,
+                      title: 'No Payments Yet',
+                      message: 'Payments you submit will show up here.',
+                    )
+                  : RefreshIndicator(
                   onRefresh: _load,
                   color: AppColors.primary,
                   child: ListView.separated(
